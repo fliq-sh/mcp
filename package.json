@@ -1,0 +1,39 @@
+{
+  "name": "@fliq/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol (MCP) server for Fliq — schedule and manage HTTP jobs, schedules, buffers, alerts and billing from any MCP-capable AI agent.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "fliq-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "fliq",
+    "mcp",
+    "model-context-protocol",
+    "scheduler",
+    "cron",
+    "jobs",
+    "ai-agent"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
