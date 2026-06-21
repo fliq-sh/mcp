@@ -20,6 +20,8 @@ export interface FliqClientConfig {
   baseUrl: string;
   /** A fliq_sk_* API token. */
   token: string;
+  /** Override the fetch implementation (tests / custom transports). Defaults to the global fetch. */
+  fetch?: typeof fetch;
 }
 
 type QueryParams = Record<string, string | number | boolean | undefined | null>;
@@ -63,10 +65,12 @@ function explain(status: number, body: string): string {
 export class FliqClient {
   private readonly baseUrl: string;
   private readonly token: string;
+  private readonly fetchImpl: typeof fetch;
 
   constructor(config: FliqClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/+$/, "");
     this.token = config.token;
+    this.fetchImpl = config.fetch ?? fetch;
   }
 
   async request<T>(
@@ -86,7 +90,7 @@ export class FliqClient {
 
     let res: Response;
     try {
-      res = await fetch(url, { method, headers, body: bodyInit });
+      res = await this.fetchImpl(url, { method, headers, body: bodyInit });
     } catch (err) {
       throw new FliqApiError(
         0,

@@ -160,9 +160,14 @@ a `402` tool error. Use `get_balance` / `usage_stats` to keep an eye on it.
 
 ```bash
 npm install
+npm run typecheck  # tsc --noEmit
+npm test           # vitest — unit tests for the REST client
 npm run build      # tsc → dist/index.js (with shebang, executable)
 npm start          # run the built server (needs FLIQ_API_TOKEN)
 ```
+
+CI (`.github/workflows/ci.yml`) runs typecheck + tests + build on Node 20 and 22
+for every push to `main` and every pull request.
 
 Source layout:
 
