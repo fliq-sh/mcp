@@ -24,6 +24,29 @@ export interface FliqClientConfig {
 
 type QueryParams = Record<string, string | number | boolean | undefined | null>;
 
+// The fliq_sk_* bearer token is attached to every request, so refuse to send it
+// over plaintext HTTP. https is required; http is tolerated only for a local
+// loopback host (self-hosting / dev), never for a remote base URL.
+function assertSecureBaseUrl(baseUrl: string): void {
+  let u: URL;
+  try {
+    u = new URL(baseUrl);
+  } catch {
+    throw new Error(`Invalid FLIQ_API_URL: ${baseUrl}`);
+  }
+  if (u.protocol === "https:") return;
+  const isLoopback =
+    u.hostname === "localhost" ||
+    u.hostname === "127.0.0.1" ||
+    u.hostname === "[::1]" ||
+    u.hostname === "::1";
+  if (u.protocol === "http:" && isLoopback) return;
+  throw new Error(
+    `Refusing to send the Fliq API token over an insecure URL (${baseUrl}). ` +
+      `Use https:// (http:// is allowed only for localhost).`,
+  );
+}
+
 function buildQuery(params?: QueryParams): string {
   if (!params) return "";
   const q = new URLSearchParams();
@@ -67,6 +90,7 @@ export class FliqClient {
   constructor(config: FliqClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/+$/, "");
     this.token = config.token;
+    assertSecureBaseUrl(this.baseUrl);
   }
 
   async request<T>(

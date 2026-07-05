@@ -113,7 +113,7 @@ server.registerTool(
     description: "Fetch a single job by id, including status and execution timestamps.",
     inputSchema: { id: z.string().describe("Job id.") },
   },
-  async ({ id }) => run(() => client.get(`/jobs/${id}`)),
+  async ({ id }) => run(() => client.get(`/jobs/${encodeURIComponent(id)}`)),
 );
 
 server.registerTool(
@@ -142,7 +142,7 @@ server.registerTool(
     description: "Cancel a pending job by id. Returns no content on success.",
     inputSchema: { id: z.string().describe("Job id to cancel.") },
   },
-  async ({ id }) => run(() => client.delete(`/jobs/${id}`)),
+  async ({ id }) => run(() => client.delete(`/jobs/${encodeURIComponent(id)}`)),
 );
 
 server.registerTool(
@@ -155,7 +155,7 @@ server.registerTool(
       "out of credits.",
     inputSchema: { id: z.string().describe("Failed job id to replay.") },
   },
-  async ({ id }) => run(() => client.post(`/jobs/${id}/replay`)),
+  async ({ id }) => run(() => client.post(`/jobs/${encodeURIComponent(id)}/replay`)),
 );
 
 server.registerTool(
@@ -167,7 +167,7 @@ server.registerTool(
       "with completed_at = null means a worker died mid-execution.",
     inputSchema: { id: z.string().describe("Job id.") },
   },
-  async ({ id }) => run(() => client.get(`/jobs/${id}/attempts`)),
+  async ({ id }) => run(() => client.get(`/jobs/${encodeURIComponent(id)}/attempts`)),
 );
 
 // ─── Schedules ──────────────────────────────────────────────────────────────
@@ -216,7 +216,7 @@ server.registerTool(
     description: "Pause a schedule so it stops firing until resumed. No content on success.",
     inputSchema: { id: z.string().describe("Schedule id to pause.") },
   },
-  async ({ id }) => run(() => client.post(`/schedules/${id}/pause`)),
+  async ({ id }) => run(() => client.post(`/schedules/${encodeURIComponent(id)}/pause`)),
 );
 
 server.registerTool(
@@ -226,7 +226,7 @@ server.registerTool(
     description: "Resume a paused schedule. No content on success.",
     inputSchema: { id: z.string().describe("Schedule id to resume.") },
   },
-  async ({ id }) => run(() => client.post(`/schedules/${id}/resume`)),
+  async ({ id }) => run(() => client.post(`/schedules/${encodeURIComponent(id)}/resume`)),
 );
 
 server.registerTool(
@@ -236,7 +236,7 @@ server.registerTool(
     description: "Permanently delete a schedule by id. No content on success.",
     inputSchema: { id: z.string().describe("Schedule id to delete.") },
   },
-  async ({ id }) => run(() => client.delete(`/schedules/${id}`)),
+  async ({ id }) => run(() => client.delete(`/schedules/${encodeURIComponent(id)}`)),
 );
 
 // ─── Buffers ──────────────────────────────────────────────────────────────────
@@ -295,7 +295,7 @@ server.registerTool(
     },
   },
   async ({ buffer_id, ...body }) =>
-    run(() => client.post(`/buffers/${buffer_id}/items`, body)),
+    run(() => client.post(`/buffers/${encodeURIComponent(buffer_id)}/items`, body)),
 );
 
 server.registerTool(
@@ -307,7 +307,7 @@ server.registerTool(
       "counts and success_rate (not page-limited).",
     inputSchema: { buffer_id: z.string().describe("Buffer id.") },
   },
-  async ({ buffer_id }) => run(() => client.get(`/buffers/${buffer_id}/stats`)),
+  async ({ buffer_id }) => run(() => client.get(`/buffers/${encodeURIComponent(buffer_id)}/stats`)),
 );
 
 server.registerTool(
@@ -323,7 +323,7 @@ server.registerTool(
     },
   },
   async ({ buffer_id, item_id }) =>
-    run(() => client.post(`/buffers/${buffer_id}/items/${item_id}/replay`)),
+    run(() => client.post(`/buffers/${encodeURIComponent(buffer_id)}/items/${encodeURIComponent(item_id)}/replay`)),
 );
 
 // ─── Alert channels ───────────────────────────────────────────────────────────
