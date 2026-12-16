@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Model Context Protocol (MCP) server for Fliq — schedule and manage HTTP jobs, schedules, buffers, alerts and billing from any MCP-capable AI agent.",
   "license": "MIT",
+  "mcpName": "io.github.fliq-sh/mcp",
+  "homepage": "https://fliq.sh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fliq-sh/mcp.git"
+  },
   "type": "module",
   "bin": {
     "fliq-mcp": "./dist/index.js"

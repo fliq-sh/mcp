@@ -17,6 +17,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { FliqApiError, FliqClient } from "./client.js";
+import { createRequire } from "node:module";
+
+const pkg = createRequire(import.meta.url)("../package.json") as { version: string };
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -35,7 +38,7 @@ const client = new FliqClient({ baseUrl: FLIQ_API_URL, token: FLIQ_API_TOKEN });
 
 const server = new McpServer({
   name: "fliq-mcp",
-  version: "0.1.0",
+  version: pkg.version,
 });
 
 // ─── Shared schema fragments ──────────────────────────────────────────────────
